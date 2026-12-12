@@ -60,13 +60,30 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
       body {
         font-family: var(--font-body);
         line-height: 1.5;
-        max-width: 40rem;
+        max-width: 46rem;
+        min-height: 100vh;
         margin: 0 auto;
         padding: 2.5rem 1.25rem 4rem;
+        background:
+          radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--accent) 12%, transparent), transparent 26rem),
+          Canvas;
       }
-      header { margin-bottom: 1.5rem; }
-      h1 { margin: 0 0 0.25rem; font-size: 1.75rem; font-family: var(--font-head); letter-spacing: -0.01em; }
+      header { margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+      h1 {
+        margin: 0 0 0.5rem;
+        font-size: clamp(1.6rem, 5vw, 2.1rem);
+        line-height: 1.2;
+        font-family: var(--font-head);
+        letter-spacing: -0.03em;
+      }
       .tagline { margin: 0; color: var(--muted); }
+      main {
+        padding: clamp(1rem, 4vw, 1.6rem);
+        border: 1px solid var(--border);
+        border-radius: calc(var(--radius) * 1.5);
+        background: color-mix(in srgb, Canvas 94%, var(--accent) 6%);
+        box-shadow: 0 1rem 3rem color-mix(in srgb, currentColor 8%, transparent);
+      }
 
       form {
         display: flex;
@@ -153,7 +170,7 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
         border-radius: var(--radius);
       }
 
-      footer { margin-top: 2.5rem; font-size: 0.8rem; color: var(--muted); }
+      footer { margin-top: 1.25rem; padding: 0 0.25rem; font-size: 0.8rem; color: var(--muted); }
     </style>
   </head>
   <body>
